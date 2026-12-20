@@ -43,12 +43,18 @@ async function loadData() {
   const { year, login } = CONFIG;
   const q = `query($login:String!,$from:DateTime!,$to:DateTime!){
     user(login:$login){
+      followers{ totalCount }
       contributionsCollection(from:$from,to:$to){
+        totalCommitContributions
         contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } }
       }
-      repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC){
+      repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC, orderBy:{field:PUSHED_AT,direction:DESC}){
         totalCount
-        nodes{ stargazerCount languages(first:6, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } } }
+        nodes{
+          name description url pushedAt stargazerCount
+          primaryLanguage{ name }
+          languages(first:6, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } }
+        }
       }
     }
   }`;
@@ -64,7 +70,15 @@ async function loadData() {
     stars += r.stargazerCount;
     for (const e of r.languages.edges) langs[e.node.name] = (langs[e.node.name] || 0) + e.size;
   }
-  return { days, stars, repos: u.repositories.totalCount, langs };
+  const repoList = u.repositories.nodes
+    .filter((r) => r.name.toLowerCase() !== login.toLowerCase())
+    .map((r) => ({ name: r.name, description: r.description, stars: r.stargazerCount, lang: r.primaryLanguage ? r.primaryLanguage.name : null, pushedAt: r.pushedAt }));
+  return {
+    days, stars, langs, repoList,
+    repos: u.repositories.totalCount,
+    commits: u.contributionsCollection.totalCommitContributions,
+    followers: u.followers.totalCount,
+  };
 }
 
 function demoData() {
@@ -74,7 +88,17 @@ function demoData() {
     const count = (d.getUTCDate() * 7 + m * 3) % 5 === 0 ? 0 : ((d.getUTCDate() + m) % 4) + (wd === 0 ? 3 : 0) + (m === 4 ? 2 : 0);
     days.push({ date: d.toISOString().slice(0, 10), count });
   }
-  return { days, stars: 7, repos: 12, langs: { JavaScript: 5200, HTML: 3100, CSS: 2400, PHP: 900, TypeScript: 400 } };
+  const ago = (n) => new Date(Date.now() - n * 86400000).toISOString();
+  return {
+    days, stars: 7, repos: 12, commits: 412, followers: 9,
+    langs: { JavaScript: 5200, HTML: 3100, CSS: 2400, PHP: 900, TypeScript: 400 },
+    repoList: [
+      { name: "unified-mail", description: "Android and web app to read many Gmail accounts in one realtime inbox.", stars: 3, lang: "JavaScript", pushedAt: ago(2) },
+      { name: "portfolio-site", description: "Personal portfolio built with HTML, CSS and a little JavaScript.", stars: 1, lang: "HTML", pushedAt: ago(9) },
+      { name: "php-loops-lab", description: null, stars: 0, lang: "PHP", pushedAt: ago(30) },
+      { name: "landing-page-ui", description: "Landing page redesign from Figma to responsive code.", stars: 2, lang: "CSS", pushedAt: ago(75) },
+    ],
+  };
 }
 
 function stats({ days, stars, repos, langs }) {
@@ -101,7 +125,8 @@ function stats({ days, stars, repos, langs }) {
   const langTotal = Object.values(langs).reduce((a, b) => a + b, 0);
   const topLangs = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 5)
     .map(([name, size]) => ({ name, pct: (size / langTotal) * 100 }));
-  return { total, byMonth, byDay, longest, current, bestMonth, bestDay, stars, repos, topLangs };
+  const activeDays = past.filter((d) => d.count > 0).length;
+  return { total, byMonth, byDay, longest, current, bestMonth, bestDay, stars, repos, topLangs, activeDays };
 }
 
 function sparkle(x, y, r, fill) {
@@ -206,8 +231,127 @@ function render(s) {
   return out.join("\n");
 }
 
+const SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif";
+const lab = (x, y, t, fill, op = 0.7, size = 14, anchor = "start") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${MONO}" font-size="${size}" letter-spacing="1.5" fill="${fill}" fill-opacity="${op}">${esc(t)}</text>`;
+const bigT = (x, y, t, size, fill) => `<text x="${x}" y="${y}" font-family="${DISPLAY}" font-weight="900" font-size="${size}" letter-spacing="-1.5" fill="${fill}">${esc(t)}</text>`;
+
+function ago(iso) {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  if (d < 1) return "today";
+  if (d < 30) return `${d}d ago`;
+  if (d < 365) return `${Math.floor(d / 30)}mo ago`;
+  return `${Math.floor(d / 365)}y ago`;
+}
+
+function wrap(text, max, lines) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  const out = [];
+  let cur = "";
+  for (const w of words) {
+    if ((cur ? cur + " " + w : w).length > max && cur) {
+      out.push(cur);
+      cur = w;
+      if (out.length === lines) break;
+    } else cur = cur ? cur + " " + w : w;
+  }
+  if (out.length < lines && cur) out.push(cur);
+  const res = out.slice(0, lines);
+  if (res.join(" ").length < words.join(" ").length) res[res.length - 1] = res[res.length - 1].replace(/[.,;:\s]+$/, "").slice(0, max - 1) + "…";
+  return res;
+}
+
+function renderActivity(data, s) {
+  const W = 900, L = 36, R = 864, G = 14, year = CONFIG.year;
+  const today = new Date().toISOString().slice(0, 10);
+  const out = [];
+  const push = (x) => out.push(x);
+  const chips = [
+    ["COMMITS", data.commits, C.lime],
+    ["ACTIVE DAYS", s.activeDays, C.pink],
+    ["REPOSITORIES", data.repos, C.lav],
+    ["FOLLOWERS", data.followers, C.orange],
+  ];
+  const cy = 20, ch = 124, cwid = (R - L - 3 * G) / 4;
+  const hy = cy + ch + G, hh = 218, H = hy + hh + 20;
+  push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Contribution activity for ${year}">`);
+  push(`<rect width="${W}" height="${H}" rx="28" fill="${C.bg}"/>`);
+  chips.forEach(([name, val, color], i) => {
+    const x = L + i * (cwid + G);
+    const txt = Number(val).toLocaleString("en-US");
+    push(`<rect x="${x}" y="${cy}" width="${cwid}" height="${ch}" rx="24" fill="${color}"/>`);
+    push(lab(x + 22, cy + 38, name, C.ink, 0.65, 14));
+    push(bigT(x + 20, cy + 98, txt, txt.length > 4 ? 44 : 56, C.ink));
+  });
+
+  push(`<rect x="${L}" y="${hy}" width="${R - L}" height="${hh}" rx="26" fill="#161618"/>`);
+  push(lab(L + 26, hy + 40, `CONTRIBUTIONS IN ${year}`, C.lime, 1, 15));
+  const gx = L + 26, gy = hy + 78, pitch = (R - L - 52) / 53, cell = pitch - 2.8;
+  const jan1 = Date.parse(`${year}-01-01T00:00:00Z`);
+  const offset = new Date(jan1).getUTCDay();
+  const max = Math.max(...data.days.map((d) => d.count), 1);
+  const shades = ["#2a2a2e", "#4a5f10", "#7fa616", "#aee01f", C.lime];
+  const monthSeen = new Set();
+  for (const d of data.days) {
+    const idx = Math.round((Date.parse(d.date + "T00:00:00Z") - jan1) / 86400000) + offset;
+    const col = Math.floor(idx / 7), row = idx % 7;
+    const c = d.count;
+    const lvl = c === 0 ? 0 : c <= max * 0.25 ? 1 : c <= max * 0.5 ? 2 : c <= max * 0.75 ? 3 : 4;
+    const fill = d.date > today ? "#1b1b1e" : shades[lvl];
+    push(`<rect x="${(gx + col * pitch).toFixed(1)}" y="${(gy + row * pitch).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3" fill="${fill}"/>`);
+    const m = Number(d.date.slice(5, 7)) - 1;
+    if (!monthSeen.has(m) && d.date.slice(8, 10) <= "07") {
+      monthSeen.add(m);
+      push(lab((gx + col * pitch).toFixed(1), hy + 66, MONTHS[m].slice(0, 3), "#9a9aa2", 1, 12));
+    }
+  }
+  const ly = hy + hh - 24;
+  push(lab(R - 26, ly + 4, "MORE", "#9a9aa2", 1, 12, "end"));
+  shades.forEach((c, i) => push(`<rect x="${R - 26 - 52 - (5 - i) * 18}" y="${ly - 8}" width="13" height="13" rx="3" fill="${c}"/>`));
+  push(lab(R - 26 - 52 - 5 * 18 - 8, ly + 4, "LESS", "#9a9aa2", 1, 12, "end"));
+  push(`</svg>`);
+  return out.join("\n");
+}
+
+function renderRepos(data) {
+  const W = 900, L = 36, R = 864, G = 14, cw = (R - L - G) / 2, ch = 158;
+  const repos = data.repoList.slice(0, 4);
+  const rows = Math.max(1, Math.ceil(repos.length / 2));
+  const H = 60 + rows * (ch + G) + 6;
+  const out = [];
+  const push = (x) => out.push(x);
+  push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Latest projects">`);
+  push(`<rect width="${W}" height="${H}" rx="28" fill="${C.bg}"/>`);
+  push(lab(L + 8, 42, "LATEST PROJECTS", C.lime, 1, 17));
+  if (!repos.length) push(lab(L + 8, 90, "No public projects yet.", "#9a9aa2", 1, 15));
+  repos.forEach((r, i) => {
+    const x = L + (i % 2) * (cw + G), y = 60 + Math.floor(i / 2) * (ch + G), color = NEON[i % 5];
+    push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="24" fill="#17171a"/>`);
+    push(`<rect x="${x + 24}" y="${y + 22}" width="34" height="5" rx="2.5" fill="${color}"/>`);
+    const size = Math.max(16, Math.min(26, 350 / (r.name.length * 0.7)));
+    push(`<text x="${x + 24}" y="${y + 60}" font-family="${DISPLAY}" font-weight="900" font-size="${size.toFixed(1)}" letter-spacing="-0.5" fill="${color}">${esc(r.name)}</text>`);
+    if (r.description) {
+      wrap(r.description, 46, 2).forEach((line, k) => push(`<text x="${x + 24}" y="${y + 88 + k * 20}" font-family="${SANS}" font-size="15" fill="#c9c9cf">${esc(line)}</text>`));
+    } else {
+      push(`<text x="${x + 24}" y="${y + 88}" font-family="${SANS}" font-size="15" font-style="italic" fill="#6f6f78">No description yet.</text>`);
+    }
+    const fy = y + ch - 22;
+    let fx = x + 24;
+    if (r.lang) {
+      push(`<circle cx="${fx + 6}" cy="${fy - 4}" r="6" fill="${color}"/>`);
+      push(lab(fx + 18, fy, r.lang, C.white, 0.85, 13));
+      fx += 34 + r.lang.length * 9.4;
+    }
+    push(lab(fx, fy, `★ ${r.stars}`, C.white, 0.85, 13));
+    push(lab(x + cw - 24, fy, ago(r.pushedAt), "#9a9aa2", 1, 13, "end"));
+  });
+  push(`</svg>`);
+  return out.join("\n");
+}
+
 const data = await loadData();
-const svg = render(stats(data));
+const st = stats(data);
 mkdirSync("assets", { recursive: true });
-writeFileSync("assets/card.svg", svg);
-console.log(`assets/card.svg written (${svg.length} bytes)${DEMO ? " [demo data]" : ""}`);
+writeFileSync("assets/card.svg", render(st));
+writeFileSync("assets/activity.svg", renderActivity(data, st));
+writeFileSync("assets/repos.svg", renderRepos(data));
+console.log(`assets/card.svg, activity.svg, repos.svg written${DEMO ? " [demo data]" : ""}`);
