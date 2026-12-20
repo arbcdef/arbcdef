@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-label="Latest projects">
+<rect width="900" height="410" rx="28" fill="#0e0e10"/>
+<text x="44" y="42" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="17" letter-spacing="1.5" fill="#d4ff3a" fill-opacity="1">LATEST PROJECTS</text>
+<rect x="36" y="60" width="407" height="158" rx="24" fill="#17171a"/>
+<rect x="60" y="82" width="34" height="5" rx="2.5" fill="#d4ff3a"/>
+<text x="60" y="120" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="26.0" letter-spacing="-0.5" fill="#d4ff3a">update</text>
+<text x="60" y="148" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-style="italic" fill="#6f6f78">No description yet.</text>
+<circle cx="66" cy="192" r="6" fill="#d4ff3a"/>
+<text x="78" y="196" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">HTML</text>
+<text x="131.6" y="196" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">★ 0</text>
+<text x="419" y="196" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#9a9aa2" fill-opacity="1">today</text>
+<rect x="457" y="60" width="407" height="158" rx="24" fill="#17171a"/>
+<rect x="481" y="82" width="34" height="5" rx="2.5" fill="#ff6fb5"/>
+<text x="481" y="120" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="26.0" letter-spacing="-0.5" fill="#ff6fb5">cisco-cli-practice</text>
+<text x="481" y="148" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-style="italic" fill="#6f6f78">No description yet.</text>
+<circle cx="487" cy="192" r="6" fill="#ff6fb5"/>
+<text x="499" y="196" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">HTML</text>
+<text x="552.6" y="196" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">★ 0</text>
+<text x="840" y="196" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#9a9aa2" fill-opacity="1">25d ago</text>
+<rect x="36" y="232" width="407" height="158" rx="24" fill="#17171a"/>
+<rect x="60" y="254" width="34" height="5" rx="2.5" fill="#c8b6ff"/>
+<text x="60" y="292" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="26.0" letter-spacing="-0.5" fill="#c8b6ff">ayay</text>
+<text x="60" y="320" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-style="italic" fill="#6f6f78">No description yet.</text>
+<circle cx="66" cy="364" r="6" fill="#c8b6ff"/>
+<text x="78" y="368" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">CSS</text>
+<text x="122.2" y="368" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">★ 0</text>
+<text x="419" y="368" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#9a9aa2" fill-opacity="1">2mo ago</text>
+<rect x="457" y="232" width="407" height="158" rx="24" fill="#17171a"/>
+<rect x="481" y="254" width="34" height="5" rx="2.5" fill="#ff5a1f"/>
+<text x="481" y="292" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="26.0" letter-spacing="-0.5" fill="#ff5a1f">uas-kati</text>
+<text x="481" y="320" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-style="italic" fill="#6f6f78">No description yet.</text>
+<circle cx="487" cy="364" r="6" fill="#ff5a1f"/>
+<text x="499" y="368" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">HTML</text>
+<text x="552.6" y="368" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">★ 0</text>
+<text x="840" y="368" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#9a9aa2" fill-opacity="1">4mo ago</text>
+</svg>
