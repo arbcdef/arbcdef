@@ -16,7 +16,7 @@
 <path d="M784 265Q784 284 803 284Q784 284 784 303Q784 284 765 284Q784 284 784 265Z" fill="#ffffff"/>
 <rect x="36" y="404" width="490" height="240" rx="26" fill="#d4ff3a"/>
 <text x="62" y="444" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">CONTRIBUTIONS</text>
-<text x="60" y="536" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="104" letter-spacing="-2" fill="#111111">492</text>
+<text x="60" y="536" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="104" letter-spacing="-2" fill="#111111">493</text>
 <rect x="69.25" y="599" width="22" height="5" rx="5" fill="#98c615"/>
 <text x="80.25" y="624" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="12" fill="#111111" fill-opacity="0.65">J</text>
 <rect x="105.75" y="546" width="22" height="58" rx="5" fill="#111111"/>
@@ -63,17 +63,17 @@
 <clipPath id="lb"><rect x="36" y="930" width="828" height="28" rx="14"/></clipPath>
 <rect x="36" y="930" width="828" height="28" rx="14" fill="#26262a"/>
 <g clip-path="url(#lb)">
-<rect x="36.0" y="930" width="375.9" height="28" fill="#d4ff3a"/>
-<rect x="410.9" y="930" width="174.4" height="28" fill="#ff6fb5"/>
-<rect x="584.3" y="930" width="156.6" height="28" fill="#c8b6ff"/>
-<rect x="739.8" y="930" width="125.2" height="28" fill="#ff5a1f"/>
+<rect x="36.0" y="930" width="371.0" height="28" fill="#d4ff3a"/>
+<rect x="406.0" y="930" width="172.1" height="28" fill="#ff6fb5"/>
+<rect x="577.2" y="930" width="165.3" height="28" fill="#c8b6ff"/>
+<rect x="741.4" y="930" width="123.6" height="28" fill="#ff5a1f"/>
 </g>
 <circle cx="45" cy="992" r="7" fill="#d4ff3a"/>
 <text x="60" y="998" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#ffffff">HTML <tspan font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-weight="400" fill="#9a9aa2">45%</tspan></text>
 <circle cx="252" cy="992" r="7" fill="#ff6fb5"/>
 <text x="267" y="998" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#ffffff">CSS <tspan font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-weight="400" fill="#9a9aa2">21%</tspan></text>
 <circle cx="459" cy="992" r="7" fill="#c8b6ff"/>
-<text x="474" y="998" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#ffffff">JavaScript <tspan font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-weight="400" fill="#9a9aa2">19%</tspan></text>
+<text x="474" y="998" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#ffffff">JavaScript <tspan font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-weight="400" fill="#9a9aa2">20%</tspan></text>
 <circle cx="666" cy="992" r="7" fill="#ff5a1f"/>
 <text x="681" y="998" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#ffffff">TypeScript <tspan font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-weight="400" fill="#9a9aa2">15%</tspan></text>
 </svg>
