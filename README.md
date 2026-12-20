@@ -1,44 +1,33 @@
-<h2 align="left">Hi My name is Arham Hadiyansyah</h2>
-
-###
-
 <div align="center">
+
+<img src="assets/card.svg" alt="Arham's 2026 GitHub overview" width="100%" />
+
+<br/>
+
+<a href="mailto:YOUR_EMAIL">Email</a> ·
+<a href="https://linkedin.com/in/YOUR_LINKEDIN">LinkedIn</a> ·
+<a href="https://instagram.com/YOUR_INSTAGRAM">Instagram</a>
+
 </div>
 
-###
+---
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="30" alt="javascript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="30" alt="react logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="30" alt="html5 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="30" alt="css3 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="30" alt="python logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" height="30" alt="cplusplus logo"  />
-</div>
+### About me
 
-###
+Hi, I'm **Arham Hadiyansyah**, a 3rd-semester Information Systems student.
+I design interfaces that are clear and easy to use, then build them as responsive websites.
 
-<div align="left">
-  <a href="https://www.youtube.com/@twnty9" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Youtube&logo=youtube&label=&color=FF0000&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="youtube logo"  />
-  </a>
-  <a href="https://www.instagram.com/arbcdef_/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="instagram logo"  />
-  </a>
-  <a href="discordapp.com/users/680549069009190948" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Discord&logo=discord&label=&color=7289DA&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="discord logo"  />
-  </a>
-  <a href="arhamhadiyansyah2957@gmail.com" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="gmail logo"  />
-  </a>
-  <a href="https://www.linkedin.com/in/arhamhadiyansyah/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="linkedin logo"  />
-  </a>
-</div>
+- Designing with a focus on clarity, consistency, and usability
+- Building web projects from layout to interaction
+- Learning something new every semester
+- Open to collaboration and feedback
 
-###
+### Skills
+
+![Figma](https://img.shields.io/badge/Figma-111111?style=flat-square&logo=figma&logoColor=d4ff3a)
+![Wireframing](https://img.shields.io/badge/Wireframing-111111?style=flat-square&logoColor=d4ff3a)
+![Prototyping](https://img.shields.io/badge/Prototyping-111111?style=flat-square&logoColor=d4ff3a)
+![HTML5](https://img.shields.io/badge/HTML5-111111?style=flat-square&logo=html5&logoColor=d4ff3a)
+![CSS3](https://img.shields.io/badge/CSS3-111111?style=flat-square&logo=css3&logoColor=d4ff3a)
+![JavaScript](https://img.shields.io/badge/JavaScript-111111?style=flat-square&logo=javascript&logoColor=d4ff3a)
+![Git](https://img.shields.io/badge/Git-111111?style=flat-square&logo=git&logoColor=d4ff3a)
