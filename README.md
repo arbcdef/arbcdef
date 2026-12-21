@@ -14,9 +14,9 @@
  
 <br/>
  
-<a href="mailto:YOUR_EMAIL"><img src="assets/btn-email.svg" alt="Email" height="52" /></a>
-<a href="https://linkedin.com/in/YOUR_LINKEDIN"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="52" /></a>
-<a href="https://instagram.com/YOUR_INSTAGRAM"><img src="assets/btn-instagram.svg" alt="Instagram" height="52" /></a>
+<a href="mailto:arhamhadiyansyah2957@gmail.com"><img src="assets/btn-email.svg" alt="Email" height="52" /></a>
+<a href="https://www.linkedin.com/in/arhamhadiyansyah"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="52" /></a>
+<a href="https://www.instagram.com/arbcdef_"><img src="assets/btn-instagram.svg" alt="Instagram" height="52" /></a>
  
 </div>
  
