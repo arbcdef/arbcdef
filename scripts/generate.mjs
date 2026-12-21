@@ -10,6 +10,19 @@ const CONFIG = {
   tagline: "Information Systems student. UI/UX and web.",
   title3: "Dev Log",
   year: Number(process.env.YEAR) || new Date().getUTCFullYear(),
+  about: "Hi, I'm Arham Hadiyansyah, a 3rd-semester Information Systems student. I design interfaces that are clear and easy to use, then build them as responsive websites.",
+  tiles: [
+    ["DESIGN", "Clarity, consistency, usability"],
+    ["BUILD", "From layout to interaction"],
+    ["LEARN", "Something new every semester"],
+    ["COLLAB", "Open to feedback and ideas"],
+  ],
+  skills: [
+    ["UI/UX", ["Figma", "Wireframing", "Prototyping"]],
+    ["WEB", ["HTML5", "CSS3", "JavaScript"]],
+    ["TOOLS", ["Git", "GitHub"]],
+  ],
+  buttons: ["Email", "LinkedIn", "Instagram"],
 };
 // -----------------------------------------------------------------------
 
@@ -348,10 +361,74 @@ function renderRepos(data) {
   return out.join("\n");
 }
 
+function renderAbout() {
+  const W = 900, L = 36, R = 864, G = 14;
+  const para = wrap(CONFIG.about, 52, 4);
+  const y0 = 20, h1 = 76 + para.length * 34 + 8;
+  const ty = y0 + h1 + G, th = 156, H = ty + th + 20;
+  const out = [];
+  const push = (x) => out.push(x);
+  push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="About me">`);
+  push(`<rect width="${W}" height="${H}" rx="28" fill="${C.bg}"/>`);
+  push(`<clipPath id="ab"><rect x="${L}" y="${y0}" width="${R - L}" height="${h1}" rx="26"/></clipPath>`);
+  push(`<rect x="${L}" y="${y0}" width="${R - L}" height="${h1}" rx="26" fill="#161618"/>`);
+  push(`<g clip-path="url(#ab)">`);
+  push(`<circle cx="${R - 70}" cy="${y0 + 62}" r="50" fill="${C.lime}"/>`);
+  push(`<rect x="${R - 140}" y="${y0 + h1 - 70}" width="52" height="52" rx="13" fill="${C.blue}" transform="rotate(14 ${R - 114} ${y0 + h1 - 44})"/>`);
+  push(`</g>`);
+  push(lab(L + 26, y0 + 42, "ABOUT ME", C.lime, 1, 16));
+  para.forEach((line, i) => push(`<text x="${L + 26}" y="${y0 + 90 + i * 34}" font-family="${SANS}" font-weight="600" font-size="24" fill="${C.white}">${esc(line)}</text>`));
+
+  const tw = (R - L - 3 * G) / 4;
+  CONFIG.tiles.forEach(([name, text], i) => {
+    const x = L + i * (tw + G), color = NEON[i % 5];
+    push(`<rect x="${x}" y="${ty}" width="${tw}" height="${th}" rx="24" fill="${color}"/>`);
+    push(lab(x + 22, ty + 40, name, C.ink, 0.65, 14));
+    wrap(text, 14, 3).forEach((line, k) => push(`<text x="${x + 22}" y="${ty + 80 + k * 26}" font-family="${SANS}" font-weight="800" font-size="20" fill="${C.ink}">${esc(line)}</text>`));
+  });
+  push(`</svg>`);
+  return out.join("\n");
+}
+
+function renderSkills() {
+  const W = 900, L = 36, R = 864;
+  const rowH = 72, y0 = 20, h = 70 + CONFIG.skills.length * rowH, H = y0 + h + 20;
+  const out = [];
+  const push = (x) => out.push(x);
+  push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Skills">`);
+  push(`<rect width="${W}" height="${H}" rx="28" fill="${C.bg}"/>`);
+  push(`<rect x="${L}" y="${y0}" width="${R - L}" height="${h}" rx="26" fill="#161618"/>`);
+  push(lab(L + 26, y0 + 42, "SKILLS", C.lime, 1, 16));
+  CONFIG.skills.forEach(([group, items], gi) => {
+    const ry = y0 + 66 + gi * rowH, color = NEON[(gi + 1) % 5];
+    push(lab(L + 26, ry + 36, group, "#9a9aa2", 1, 14));
+    let x = L + 150;
+    for (const it of items) {
+      const w = Math.round(it.length * 10.6 + 44);
+      push(`<rect x="${x}" y="${ry + 6}" width="${w}" height="44" rx="22" fill="${color}"/>`);
+      push(`<text x="${x + w / 2}" y="${ry + 34}" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="18" fill="${C.ink}">${esc(it)}</text>`);
+      x += w + 10;
+    }
+  });
+  push(`</svg>`);
+  return out.join("\n");
+}
+
+function renderPill(text, color) {
+  const w = Math.round(text.length * 13 + 72), h = 56;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(text)}">
+<rect width="${w}" height="${h}" rx="28" fill="${color}"/>
+<text x="${w / 2}" y="35" text-anchor="middle" font-family="${DISPLAY}" font-weight="900" font-size="19" letter-spacing="-0.3" fill="${C.ink}">${esc(text)}</text>
+</svg>`;
+}
+
 const data = await loadData();
 const st = stats(data);
 mkdirSync("assets", { recursive: true });
 writeFileSync("assets/card.svg", render(st));
 writeFileSync("assets/activity.svg", renderActivity(data, st));
 writeFileSync("assets/repos.svg", renderRepos(data));
-console.log(`assets/card.svg, activity.svg, repos.svg written${DEMO ? " [demo data]" : ""}`);
+writeFileSync("assets/about.svg", renderAbout());
+writeFileSync("assets/skills.svg", renderSkills());
+CONFIG.buttons.forEach((b, i) => writeFileSync(`assets/btn-${b.toLowerCase()}.svg`, renderPill(b, [C.lime, C.pink, C.lav, C.orange][i % 4])));
+console.log(`assets/*.svg written${DEMO ? " [demo data]" : ""}`);
