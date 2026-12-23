@@ -45,7 +45,7 @@
 <text x="566" y="444" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">LONGEST STREAK</text>
 <text x="564" y="544" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="104" letter-spacing="-2" fill="#111111">13</text>
 <text x="566" y="582" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="22" fill="#111111">days in a row</text>
-<text x="566" y="620" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">CURRENT STREAK: 2 DAYS</text>
+<text x="566" y="620" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">CURRENT STREAK: 0 DAYS</text>
 <rect x="36" y="658" width="266" height="210" rx="26" fill="#c8b6ff"/>
 <text x="60" y="698" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">BEST MONTH</text>
 <text x="58" y="786" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="84" letter-spacing="-2" fill="#111111">Feb</text>
