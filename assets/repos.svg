@@ -8,7 +8,7 @@
 <circle cx="66" cy="192" r="6" fill="#d4ff3a"/>
 <text x="78" y="196" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">HTML</text>
 <text x="131.6" y="196" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">★ 0</text>
-<text x="419" y="196" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#9a9aa2" fill-opacity="1">2d ago</text>
+<text x="419" y="196" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#9a9aa2" fill-opacity="1">3d ago</text>
 <rect x="457" y="60" width="407" height="158" rx="24" fill="#17171a"/>
 <rect x="481" y="82" width="34" height="5" rx="2.5" fill="#ff6fb5"/>
 <text x="481" y="120" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="26.0" letter-spacing="-0.5" fill="#ff6fb5">cisco-cli-practice</text>
