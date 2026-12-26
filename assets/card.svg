@@ -16,7 +16,7 @@
 <path d="M784 265Q784 284 803 284Q784 284 784 303Q784 284 765 284Q784 284 784 265Z" fill="#ffffff"/>
 <rect x="36" y="404" width="490" height="240" rx="26" fill="#d4ff3a"/>
 <text x="62" y="444" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">CONTRIBUTIONS</text>
-<text x="60" y="536" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="104" letter-spacing="-2" fill="#111111">497</text>
+<text x="60" y="536" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="104" letter-spacing="-2" fill="#111111">498</text>
 <rect x="69.25" y="599" width="22" height="5" rx="5" fill="#98c615"/>
 <text x="80.25" y="624" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="12" fill="#111111" fill-opacity="0.65">J</text>
 <rect x="105.75" y="546" width="22" height="58" rx="5" fill="#111111"/>
@@ -39,13 +39,13 @@
 <text x="408.75" y="624" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="12" fill="#111111" fill-opacity="0.65">O</text>
 <rect x="434.25" y="599" width="22" height="5" rx="5" fill="#98c615"/>
 <text x="445.25" y="624" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="12" fill="#111111" fill-opacity="0.65">N</text>
-<rect x="470.75" y="598.4416666666667" width="22" height="5.558333333333334" rx="5" fill="#98c615"/>
+<rect x="470.75" y="598.2" width="22" height="5.800000000000001" rx="5" fill="#98c615"/>
 <text x="481.75" y="624" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="12" fill="#111111" fill-opacity="0.65">D</text>
 <rect x="540" y="404" width="324" height="240" rx="26" fill="#ff6fb5"/>
 <text x="566" y="444" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">LONGEST STREAK</text>
 <text x="564" y="544" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="104" letter-spacing="-2" fill="#111111">13</text>
 <text x="566" y="582" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="22" fill="#111111">days in a row</text>
-<text x="566" y="620" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">CURRENT STREAK: 0 DAYS</text>
+<text x="566" y="620" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="13" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">CURRENT STREAK: 1 DAY</text>
 <rect x="36" y="658" width="266" height="210" rx="26" fill="#c8b6ff"/>
 <text x="60" y="698" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1.5" fill="#111111" fill-opacity="0.65">BEST MONTH</text>
 <text x="58" y="786" font-family="'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="900" font-size="84" letter-spacing="-2" fill="#111111">Feb</text>
