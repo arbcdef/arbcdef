@@ -390,7 +390,7 @@
 <rect x="823.4" y="250.6" width="11.8" height="11.8" rx="3" fill="#4a5f10"/>
 <rect x="823.4" y="265.3" width="11.8" height="11.8" rx="3" fill="#4a5f10"/>
 <rect x="823.4" y="279.9" width="11.8" height="11.8" rx="3" fill="#4a5f10"/>
-<rect x="823.4" y="294.6" width="11.8" height="11.8" rx="3" fill="#1b1b1e"/>
+<rect x="823.4" y="294.6" width="11.8" height="11.8" rx="3" fill="#2a2a2e"/>
 <text x="838" y="356" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="12" letter-spacing="1.5" fill="#9a9aa2" fill-opacity="1">MORE</text>
 <rect x="696" y="344" width="13" height="13" rx="3" fill="#2a2a2e"/>
 <rect x="714" y="344" width="13" height="13" rx="3" fill="#4a5f10"/>
